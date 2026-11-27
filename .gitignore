@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+publish/
+libs/windivert/
+TestResults/
+*.user
+*.suo
+*.log
+*.tmp

@@ -1,0 +1,46 @@
+<Window x:Class="SecureProxy.App.Views.DetectedProxiesDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Detect Running Proxies on PC"
+        Width="740"
+        Height="460"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock x:Name="StatusText"
+                       Text="Scanning local listening ports for running SOCKS5 / HTTP proxies..."
+                       Foreground="{StaticResource TextMutedBrush}"
+                       VerticalAlignment="Center"/>
+            <Button x:Name="RescanBtn"
+                    DockPanel.Dock="Right"
+                    Content="Rescan"
+                    Width="90"
+                    Click="Rescan_Click"/>
+        </DockPanel>
+
+        <DataGrid x:Name="ProxiesGrid"
+                  Grid.Row="1"
+                  IsReadOnly="True"
+                  MouseDoubleClick="ProxiesGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Process" Binding="{Binding ProcessDisplay}" Width="180"/>
+                <DataGridTextColumn Header="Protocol" Binding="{Binding ProtocolText}" Width="85"/>
+                <DataGridTextColumn Header="Endpoint" Binding="{Binding Endpoint}" Width="140"/>
+                <DataGridTextColumn Header="Auth" Binding="{Binding AuthText}" Width="110"/>
+                <DataGridTextColumn Header="Detection Source" Binding="{Binding DetectionSource}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Cancel" Width="90" Margin="0,0,8,0" Click="Cancel_Click"/>
+            <Button Content="Use Selected Proxy" Width="160" Style="{StaticResource PrimaryButton}" Click="Select_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

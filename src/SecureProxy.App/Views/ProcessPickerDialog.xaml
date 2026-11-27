@@ -1,0 +1,52 @@
+<Window x:Class="SecureProxy.App.Views.ProcessPickerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Attach Running Process"
+        Width="720"
+        Height="500"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="SearchBox"
+                     Grid.Column="0"
+                     ToolTip="Filter by process name, PID, or window title"
+                     TextChanged="SearchBox_TextChanged"/>
+            <Button Grid.Column="1" Content="Refresh" Margin="8,0,0,0" Click="Refresh_Click"/>
+        </Grid>
+
+        <DataGrid x:Name="ProcessGrid"
+                  Grid.Row="1"
+                  IsReadOnly="True"
+                  MouseDoubleClick="ProcessGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="75"/>
+                <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" Width="160"/>
+                <DataGridTextColumn Header="Window Title" Binding="{Binding WindowTitle}" Width="210"/>
+                <DataGridTextColumn Header="Executable Path" Binding="{Binding ExecutablePath}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="2" Margin="0,12,0,0">
+            <CheckBox x:Name="MatchByExeBox"
+                      DockPanel.Dock="Left"
+                      VerticalAlignment="Center"
+                      IsChecked="True"
+                      Content="Also match executable across future restarts"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" Width="90" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button Content="Tunnel Selected Process" Width="170" Style="{StaticResource PrimaryButton}" Click="Select_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
